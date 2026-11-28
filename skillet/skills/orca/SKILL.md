@@ -26,7 +26,7 @@ The CLI, the desktop runtime and the terminal daemon can have different states. 
 
 ## Launch in the intended worktree
 
-Run `repo list --environment local` and `worktree list --environment local` to discover local selectors. For a separate checkout, use the bundled `orca-cli` guide and verify the target repo, base ref, execution host and setup-hook policy before creating it. For an existing checkout, supply its exact worktree selector to `agent launch`. Use distinct worktrees for agents that need isolated changes. Preserve the user's existing worktrees and agent sessions.
+Run `repo list --environment local` and `worktree list --environment local` to discover selectors on the local Orca runtime. For a local launch, inspect the selected checkout with `worktree show --environment local --worktree <selector> --json` and confirm the execution host is local, for example `result.worktree.hostId == "local"` on builds that report that field. The environment flag selects the runtime and its inventory can include SSH worktrees. For a separate checkout, use the bundled `orca-cli` guide and verify the target repo, base ref, execution host and setup-hook policy before creating it. For an existing checkout, supply its exact worktree selector to `agent launch`. Use distinct worktrees for agents that need isolated changes. Preserve the user's existing worktrees and agent sessions.
 
 Before launching, check the selected account, saved permission mode, and launch arguments in Orca. Check the expected provider runtime home for service tier and MCP settings. It can differ from the shell's usual provider home. Use the operator's approved settings. Inspect only the fields needed for the task and keep credential values private. If an argument is reported twice, compare saved defaults with launcher-generated arguments through supported settings.
 
@@ -36,7 +36,7 @@ For example, start Codex without a prompt in a registered local worktree:
 orca-ide agent launch --environment local --agent codex --worktree "$worktree_selector" --model "$model" --effort "$effort" --json
 ```
 
-Use the provider-supported model and effort for the selected account. Use `--agent claude` for Claude. Check the launch receipt for the Chat or CLI surface and inspect the exact session or terminal. Before sending any task, verify the running session's effective permissions, model, service tier and runtime home where applicable. If a required setting cannot be verified or there is a sign-in prompt, stop and report it. Submit the first prompt using the matching chat or terminal procedure in the bundled guide. For a smoke test, ask for a short fixed reply and no file edits. Verify the reply in the same session.
+Use the provider-supported model and effort for the selected account. Use `--agent claude` for Claude. Check the launch receipt for the Chat or CLI surface and inspect the exact session or terminal. Before sending any task, verify the running session's effective permissions, model, service tier and runtime home where applicable. If a required setting cannot be verified or there is a sign-in prompt, stop and report it. Submit the first prompt in that session's chat composer or terminal. For terminal mode, you can use `orca-ide terminal send --environment local --terminal "$handle" --text "$brief" --enter --json` after confirming that the handle belongs to the running agent and the agent is ready for input. For a smoke test, ask for a short fixed reply and no file edits. Verify the reply in the same session.
 
 ## Back up and recover profile state
 
