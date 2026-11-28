@@ -8,6 +8,7 @@ aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Replaced hardcoded stale model IDs (`grok-4.5`, `Gemini 3.5 Flash`, `gpt-5.6-sol`, `gpt-5.2`, `gpt-5.6-luna`, `Opus 5`) with generic placeholders in `cross-vendor-worker` and `fleet-conductor`.
 - Moved each skill's version from a top-level `version:` frontmatter key to `metadata.version` in all 39 `SKILL.md` files, so `brigade skills lint` passes in its default strict mode. Versions are unchanged and still match `skill.json`. `tests/lint-skills.sh` now reads `metadata.version`, rejects a top-level `version:` key, and no longer strips the field before re-linting with Brigade.
 - `merge-ready` and `verify-skill-builder` descriptions no longer route to the retired `pass` and `check` skills. They now name `superpowers:finishing-a-development-branch` and `superpowers:verification-before-completion`.
 
@@ -19,6 +20,7 @@ aims to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Removed
 
+- Retired the `graphtrail` skill package and removed its entries from `README.md`, `skills.sh.json`, and `station.json` (40 -> 39 skills), along with four dated July-August 2026 `docs/plans/` and `docs/specs/` planning documents.
 - Retired 15 skills with owner approval on 2026-11-03 ([#72](https://github.com/escoffier-labs/skillet/issues/72)). `trim` and `demi` lost the head-to-head trial against Superpowers 7.0.1. The other 13 generic workflow skills were replaced by Superpowers on 2026-10-28. Removed their packages, catalog/grouping entries, trigger rows, and bootstrap context injection. The compatibility SessionStart entry point now exits silently. The wrapper and pre-push guard remain.
 - Superpowers is now a documented companion install. Skills that hand off to a `superpowers:` skill still work without it, except for that handoff step. `ticket-rail` records the missing handoff and stops.
 - The package-link lint is now its own check. It also runs in single-skill lint, and it handles link titles, balanced parentheses and reference-style definitions.

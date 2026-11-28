@@ -21,7 +21,7 @@ The framing is a process model with named gates (Ralf Kneuper, *Software Process
    brigade outcome capture <skill-or-card-id> --run-receipt latest
    ```
 
-   When GraphTrail/MiseLedger are installed, receipts feed the next run:
+   When MiseLedger is installed, receipts feed the next run:
 
    ```bash
    brigade receipts export miseledger --target . --new-only --import
