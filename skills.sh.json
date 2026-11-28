@@ -25,7 +25,7 @@
     {
       "title": "Parallel agents and fleets",
       "description": "Fan out independent work, run multi-repo campaigns, and dispatch workers on other vendors' CLIs.",
-      "skills": ["fleet-conductor", "cross-vendor-worker", "hone", "t3-code"]
+      "skills": ["fleet-conductor", "cross-vendor-worker", "hone", "t3-code", "orca"]
     },
     {
       "title": "Writing and publishing",

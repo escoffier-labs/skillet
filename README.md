@@ -22,7 +22,7 @@
 
 <p align="center">
   <img src="https://shieldcn.dev/github/release/escoffier-labs/skillet.svg" alt="Latest release">
-  <img src="https://shieldcn.dev/badge/skills-39-orange.svg" alt="39 skills">
+  <img src="https://shieldcn.dev/badge/skills-40-orange.svg" alt="40 skills">
   <img src="https://shieldcn.dev/badge/license-MIT-green.svg" alt="MIT license">
 </p>
 
@@ -123,6 +123,7 @@ Generated from [`docs/assets/workflows/daily-workflow.json`](docs/assets/workflo
 | **statechart** | On explicit request, draws user-visible Mermaid charts and counterexample stories from TLA+ models, compares code with agreed behavior or fixes, and scaffolds models from charts. Bundled offline tests use Node.js. TLC and PNG rendering require separately installed tools. Adapted from pstack (MIT). |
 | **diagnose-session** | Evidence-first diagnosis of a misbehaving agent run: intake before analysis, current-project transcripts only, every finding cites path:line, every number computed, human turns only count as prompts, context-safe extraction, redaction before sharing. Starts with plan adherence, repeated work, and cost and time. Runs only on request. Adapted from obra/superpowers (MIT). |
 | **t3-code** | Sets up and troubleshoots T3 Code across Linux and Windows machines: project state, saved environments, headless services, Windows Scheduled Tasks, direct Tailnet access, Tailscale Serve, local SSH tunnels, updates, launchers, and icons. |
+| **orca** | Sets up and troubleshoots Orca IDE, launches Codex and Claude in isolated worktrees, recovers profile state, and routes governed dispatch through Brigade. |
 
 ### Plating
 
