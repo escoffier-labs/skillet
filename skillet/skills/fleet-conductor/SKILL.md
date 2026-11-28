@@ -48,7 +48,7 @@ write_set:
 must_not_touch:
 required_checks:
 optional_checks:
-required_reviews: fresh Codex actual-diff review; fresh Opus 5 actual-diff review
+required_reviews: fresh Codex actual-diff review; fresh Claude Opus actual-diff review
 attempts: 0/2
 state: queued | running | pr-draft | ready | merged | held | skipped
 terminal_condition: merged-with-review | pr-open-green | skipped-commented
@@ -125,7 +125,7 @@ The publisher opens worker pull requests as drafts. Keep a pull request draft un
 - **Checks:** identify repository-required checks separately from optional external checks, then apply the policy below.
 - **Receipts:** record the exact verification commands, outputs, and receipt links or IDs required by the repository.
 - **Collision review:** every collision involving the lane is resolved, and every approach collision has recorded operator approval.
-- **Independent reviews:** fresh Codex and Opus 5 reviewers have each reviewed the same actual diff against the linked issue. Resolve blocking findings and repeat both reviews after a material diff change.
+- **Independent reviews:** fresh Codex and Claude Opus reviewers have each reviewed the same actual diff against the linked issue. Resolve blocking findings and repeat both reviews after a material diff change.
 
 Only after every gate above passes may the conductor run `gh pr ready <number> --repo <owner/repo>`. A ready PR is still not mergeable until GitHub confirms the required checks on its current head.
 
@@ -138,7 +138,7 @@ List all checks, including external providers, with `gh pr checks <number> --rep
 Run two independent, read-only review sessions against the actual `base_sha...head_sha` diff:
 
 - A fresh Codex reviewer, using the current approved Codex reviewer model and no session history.
-- A fresh Claude reviewer using Opus 5 via `claude --print --model opus`, with `Task` and `Agent` disallowed so the review stays one flat pass.
+- A fresh Claude reviewer using the approved Opus model via `claude --print --model opus`, with `Task` and `Agent` disallowed so the review stays one flat pass.
 
 Give both reviewers the linked issue, repository instructions, base SHA, head SHA, and the command to inspect the actual diff. Record each reviewer, model, timestamp, head SHA, verdict, and findings. Verify findings against the repository before acting on them.
 

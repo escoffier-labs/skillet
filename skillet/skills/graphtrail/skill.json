@@ -1,8 +1,0 @@
-{
-  "id": "graphtrail",
-  "version": "0.1.1",
-  "tests": [
-    "bash ../../../tests/lint-skills.sh graphtrail"
-  ],
-  "trust_level": "workspace"
-}

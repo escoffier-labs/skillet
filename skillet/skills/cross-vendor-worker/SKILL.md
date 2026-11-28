@@ -20,7 +20,7 @@ Run these with the task text substituted. Every one returns the worker's answer 
 | Vendor / model | Write-capable dispatch | Read-only dispatch |
 |---|---|---|
 | Cursor (composer, grok, gpt, claude families) | `cursor-agent --model <id> -p --output-format text -f "<task>"` | same with `--mode plan --trust` instead of `-f` |
-| Grok CLI (grok.com login) | `grok -m grok-4.5 -p "<task>" --always-approve` | `grok -m grok-4.5 -p "<task>" --permission-mode plan` |
+| Grok CLI (grok.com login) | `grok -m <model> -p "<task>" --always-approve` | `grok -m <model> -p "<task>" --permission-mode plan` |
 | Codex (ChatGPT login) | `codex exec --sandbox workspace-write -m <model> "<task>"` | `codex exec --sandbox read-only -m <model> "<task>"` |
 | Claude Code | `claude --model <id> --permission-mode bypassPermissions -p "<task>"` | `claude --model <id> -p "<task>"` (plain `-p` cannot edit files) |
 | Antigravity (Google login) | `agy --model "<display name>" --add-dir <dir> --dangerously-skip-permissions --print "<task>"` | `agy --model "<display name>" --sandbox --print "<task>"` |
@@ -38,8 +38,8 @@ Each of these was found by a dispatch that looked successful and was not. Check 
 - **grok stops silently at the first tool-approval gate.** Headless `grok -p` without `--always-approve` no-ops after its preamble and exits 0.
 - **Codex project trust is separate from the Git check and sandbox.** In 0.169.0, `codex exec` keeps project configuration and MCP servers disabled in untrusted directories, including with `--sandbox workspace-write`. After reviewing and authorizing trust for that project, `codex exec --trust` or `codex review --trust` saves it. Do not add `--trust` to every dispatch. Running inside Git, or passing `--skip-git-repo-check`, does not establish project trust. See the [0.169.0 release notes](https://github.com/openai/codex/releases/tag/rust-v0.169.0).
 - **plain `claude -p` cannot edit files.** Permission prompts have no terminal to land on, so write tasks die quietly. Add `--permission-mode bypassPermissions` only when the task genuinely needs writes, and prefer an isolated working copy when you do.
-- **agy print mode has its own 5-minute clock.** `--print-timeout 12m` for thinking-heavy tasks, or the run dies before the model finishes. Model pins are the full display string, parentheses included: `agy --model "Gemini 3.5 Flash (Low)"`.
-- **pi's system prompt does not name the model, and bad tier suffixes pass through.** Identity self-reports hallucinate (a gpt-5.6-sol run claimed to be GPT-5.2). Verify at the request layer, not by asking. An invalid `:tier` suffix becomes a literal model id the backend rejects, while valid tiers (`off` through `max`) are parsed and applied. pi serves gpt-5.6-luna where opencode cannot.
+- **agy print mode has its own 5-minute clock.** `--print-timeout 12m` for thinking-heavy tasks, or the run dies before the model finishes. Model pins are the full display string from `agy models`, parentheses included (e.g. `agy --model "<Model Name> (<Tier>)"`).
+- **pi's system prompt does not name the model, and bad tier suffixes pass through.** Identity self-reports can hallucinate. Verify at the request layer, not by asking. An invalid `:tier` suffix becomes a literal model id the backend rejects, while valid tiers (`off` through `max`) are parsed and applied.
 - **opencode can edit the wrong project, on both versions.** Workers non-deterministically apply edits to a previously registered project instead of their own directory (anomalyco/opencode#36498). Seen on the v2 beta (3/10 runs) and on stable 1.17.18 (overwrote canonical files in a real multi-job run, though a minimal repro passes). Do not trust opencode-native isolated file-editing workers on any version. For dispatch, one-shot read tasks are fine, and empty output with exit 0 usually means the model slug is broken upstream, not that the model had nothing to say.
 
 OpenCode 2.2.6 waits for background jobs started by `opencode run` before
@@ -67,13 +67,13 @@ For a setup with an orchestrator and workers where a primary model plans, fans o
   "agent": {
     "orchestrator": {
       "mode": "primary",
-      "model": "openai/gpt-5.6-sol",
+      "model": "openai/<model-id>",
       "prompt": "You orchestrate. Dispatch native subagents via the task tool; reach other vendors with the bash commands you were given. Never answer worker questions yourself.",
       "options": { "reasoningEffort": "high" },
       "tools": { "write": false, "edit": false, "patch": false }
     },
-    "fast":     { "mode": "subagent", "model": "openai/gpt-5.6-sol", "description": "Sol, thinking off",  "options": { "reasoningEffort": "none" } },
-    "deep":     { "mode": "subagent", "model": "openai/gpt-5.6-sol", "description": "Sol, deep",         "options": { "reasoningEffort": "xhigh" } }
+    "fast":     { "mode": "subagent", "model": "openai/<model-id>", "description": "Fast tier, thinking off", "options": { "reasoningEffort": "none" } },
+    "deep":     { "mode": "subagent", "model": "openai/<model-id>", "description": "Deep tier",               "options": { "reasoningEffort": "xhigh" } }
   }
 }
 ```
@@ -84,6 +84,6 @@ Give the orchestrator the dispatch table above in its prompt for the cross-vendo
 
 - One dispatch, one worker, one answer. Do not chain a second model call to "clean up" a worker's output. Report it as received.
 - Identify the worker when it matters. A model asked "which model are you" through the wrong flag path answers as the wrong model, which is how misconfigured dispatch gets caught.
-- Respect the user's metering. Flat-rate logins first. If two lanes serve the same model, use the flat one (Cursor serves grok-4.5 and several claude models, so a Cursor subscription may cover what a metered lane would charge).
+- Respect the user's metering. Flat-rate logins first. If two lanes serve the same model, use the flat-rate subscription lane rather than a metered API lane.
 - Read-only means the CLI enforces it, not the prompt, wherever the table offers a real sandbox flag. Prompt-level read-only is a request, not a guarantee.
 - If dispatches are becoming a routine part of the workflow, that is a roster: [brigade](https://github.com/escoffier-labs/brigade) keeps the seats in one TOML file and `brigade run --worker <seat>` replaces every incantation above with one flag.

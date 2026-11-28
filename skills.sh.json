@@ -34,8 +34,8 @@
     },
     {
       "title": "Memory and Brigade",
-      "description": "Session handoffs and code-graph questions, backed by Brigade when it is installed.",
-      "skills": ["memory-handoff", "work-handover", "brigade-handoffs", "graphtrail"]
+      "description": "Session handoffs, backed by Brigade when it is installed.",
+      "skills": ["memory-handoff", "work-handover", "brigade-handoffs"]
     }
   ]
 }
