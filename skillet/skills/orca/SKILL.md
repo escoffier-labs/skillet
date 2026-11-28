@@ -26,23 +26,23 @@ The CLI, the desktop runtime and the terminal daemon can have different states. 
 
 ## Launch in the intended worktree
 
-Check the local repo and worktree selectors with `repo list` and `worktree list`. For a separate checkout, use the bundled `orca-cli` guide and verify the target repo, base ref, execution host and setup-hook policy before creating it. For an existing checkout, supply its exact worktree selector to `agent launch`. Use distinct worktrees for agents that need isolated changes. Preserve the user's existing worktrees and agent sessions.
+Run `repo list --environment local` and `worktree list --environment local` to discover local selectors. For a separate checkout, use the bundled `orca-cli` guide and verify the target repo, base ref, execution host and setup-hook policy before creating it. For an existing checkout, supply its exact worktree selector to `agent launch`. Use distinct worktrees for agents that need isolated changes. Preserve the user's existing worktrees and agent sessions.
 
-For example, with a registered repo and an existing local worktree, use this form with the values filled in:
+Before launching, check the selected account, saved permission mode, and launch arguments in Orca. Check the expected provider runtime home for service tier and MCP settings. It can differ from the shell's usual provider home. Use the operator's approved settings. Inspect only the fields needed for the task and keep credential values private. If an argument is reported twice, compare saved defaults with launcher-generated arguments through supported settings.
+
+For example, start Codex without a prompt in a registered local worktree:
 
 ```sh
-orca-ide agent launch --environment local --agent codex --worktree "$worktree_selector" --model "$model" --effort "$effort" --prompt "$brief" --json
+orca-ide agent launch --environment local --agent codex --worktree "$worktree_selector" --model "$model" --effort "$effort" --json
 ```
 
-Use the provider-supported model and effort for the selected account. Use `--agent claude` for Claude. Check the per-agent Chat or CLI setting and the launch receipt to learn which surface opened. Inspect the exact session or terminal from the receipt and verify that the prompt ran. An accepted launch alone does not show that the provider answered. For a smoke test, ask for a short fixed reply and no file edits.
-
-Check effective permissions and inspect the provider's runtime home for model, service tier and MCP settings. The home used by an Orca launch can differ from the shell's usual provider home. Check the running session or its receipt when available. Inspect only the configuration fields needed for the task and keep credential values private. Use the normal approval mode for a trial. If an argument is reported twice, compare saved defaults with the launcher-generated arguments through supported settings.
+Use the provider-supported model and effort for the selected account. Use `--agent claude` for Claude. Check the launch receipt for the Chat or CLI surface and inspect the exact session or terminal. Before sending any task, verify the running session's effective permissions, model, service tier and runtime home where applicable. If a required setting cannot be verified or there is a sign-in prompt, stop and report it. Submit the first prompt using the matching chat or terminal procedure in the bundled guide. For a smoke test, ask for a short fixed reply and no file edits. Verify the reply in the same session.
 
 ## Back up and recover profile state
 
 Identify the active profile through Orca and confirm the data directory for the running build. For example, some Linux builds keep the active profile under `~/.config/orca/profiles/` with both SQLite and JSON state. A top-level JSON file can be an older copy. Use Orca's settings or CLI for changes. Hand edits can make the profile copies disagree and put Orca in recovery.
 
-Before a change, make a private, timestamped `cp -a` backup of the complete active profile directory, including the database and its sidecars. Back up other affected files before touching them. If Orca signals profile recovery, preserve the affected state and arrange an approved, orderly shutdown. Inspect the installed help for `profile state exports` and `profile state rollback` if those commands exist.
+Before a repair or other change to profile storage, preserve the affected state and arrange an approved, orderly shutdown of its writers. Once writes are quiescent, make a private, timestamped `cp -a` backup of the entire active profile directory, including SQLite sidecars. Back up other affected files before touching them. A copy made during writes may capture mismatched JSON, database and WAL states. Inspect the installed help for `profile state exports` and `profile state rollback` if those commands exist.
 
 Choose a recovery source using the reported failure and known-good artifacts. On builds that support it, `--current-json` keeps the current JSON and replaces the SQLite authority. It does not merge the files. Use it only when the operator has approved that source and Orca is stopped. Reopen the same build and verify the runtime, profile and expected projects before resuming work.
 
