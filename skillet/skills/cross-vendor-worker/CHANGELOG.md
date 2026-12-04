@@ -6,6 +6,8 @@
 
 ## Unreleased
 
+- Explain how Codex 0.174.0 applies approval policies to headless dispatch.
+
 - Clarify that Claude Code print mode follows the configured tool permissions, including mod calls in 2.1.321.
 
 - Document OpenCode 2.3.0 asynchronous subagents and partial idle reports.
