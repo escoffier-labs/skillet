@@ -1,6 +1,6 @@
 {
   "id": "fix-findings",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "tests": [
     "bash ../../../tests/lint-skills.sh fix-findings"
   ],
