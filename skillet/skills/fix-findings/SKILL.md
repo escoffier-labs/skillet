@@ -28,10 +28,10 @@ For each finding:
 
 1. **Read the finding, then the actual code at its "Where".** Confirm it still reproduces. Reality drifts from the report, and earlier fixes in this run may have moved or resolved later findings; a finding already fixed gets marked done and skipped, not "fixed" again. If an earlier change relocated the code, update the "Where" before proceeding.
 2. **Make the smallest change that resolves it.** One finding, one focused change. Do not bundle, do not refactor adjacent code the finding did not name, do not add unnecessary scope.
-3. **For a bug or behavior change, write the failing test first** (`superpowers:test-driven-development`). Watch it fail, then make it pass. Record the failing and passing commands and results. Keep a reproduction in the permanent suite when repository policy requires it or when policy permits it and it protects a supported behavior that existing checks would miss. Otherwise remove the temporary test you added before committing. For a defect whose cause is unclear, reproduce it and trace it to the root cause before proposing a fix (`superpowers:systematic-debugging`). A bandaid that masks the symptom is not a fix.
+3. **For a bug or behavior change, write the failing test first** (`superpowers:test-driven-development`). Watch it fail, then make it pass. Check the repository's agent instructions and contributor guide for test policy. Follow that policy. If the policy leaves the choice open, keep the test when it covers a realistic regression in supported behavior or an invariant such as authorization, data integrity, or retry safety that existing checks miss. For other one-off reproductions, record the commands and both results in the backlog before removing the new temporary test. Remove it only after it has passed against the fix. For a defect whose cause is unclear, reproduce it and trace it to the root cause before proposing a fix (`superpowers:systematic-debugging`). A bandaid that masks the symptom is not a fix.
 4. **Verify the finding is actually gone.** Re-check the "Where", run the relevant tests, run the command the fix claims to repair, and read the output before marking anything done (`superpowers:verification-before-completion`). Evidence, not assertion.
 5. **Commit per finding** with a message naming the effect, not the plumbing. Keeps the diff reviewable and lets any single fix be reverted alone.
-6. **Mark the finding done in the backlog** with a one-line note (commit SHA or what changed), so the report becomes a live worklist.
+6. **Mark the finding done in the backlog** with what changed, the commit SHA, and verification evidence, so the report becomes a live worklist.
 
 If a fix resists you, that the problem will not verify gone after two focused attempts, do not commit a non-fix. Revert the partial change and move the finding to Remaining with what you tried, so the tree stays clean for the next finding.
 
@@ -59,7 +59,7 @@ Branch: <branch>
 - [SEVERITY] title - why it is out of bounds for autonomous fixing
 
 ### Fixed
-- [SEVERITY] title - what changed (<commit>)
+- [SEVERITY] title - what changed (<commit>), verification command and result
 
 ### Skipped (already resolved)
 - title - found already fixed at <where>

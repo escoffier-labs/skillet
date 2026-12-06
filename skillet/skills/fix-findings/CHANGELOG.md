@@ -4,7 +4,7 @@ Earlier history lives in the repo-level CHANGELOG.md.
 
 ## 0.3.1 - 2026-12-06
 
-- Record before-and-after results for finding fixes and apply the repository's test policy before keeping a temporary reproduction in the suite.
+- Record before-and-after results for finding fixes and apply the repository's test policy before keeping a temporary reproduction in the suite. Adapted from Tstack's guidance on verification and permanent tests.
 
 ## 0.3.0 - 2026-11-03
 
