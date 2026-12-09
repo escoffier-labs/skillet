@@ -2,7 +2,7 @@
 name: grill
 license: MIT
 metadata:
-  version: "0.1.3"
+  version: "0.1.4"
 description: Use when a technical writeup, blog post, war story, or "Show HN" is about to go to Hacker News, Lobsters, or any skeptical technical audience, or when the user says "grill this", "make it HN-ready", "harden this post", "is this ready to post", "will this survive the comments". Hardens facts, sourcing, voice, and comment-readiness. Not for identity/infra leak scrubbing (use publish-scrub) or repo publication (use publish-readiness).
 ---
 
@@ -41,6 +41,7 @@ On Hacker News and Lobsters the top comment is usually someone who has done the 
 - The author's effort is assumed, not argued. No self-justification voice.
 - One honest "I don't know why that happened" beats one confident wrong explanation. The skeptic forgives a gap and crucifies a bluff.
 - Look up what is lookup-able. Only ask the human for facts that survive a genuine search.
+- If any `[CONFIRM: ...]` marker remains, report the draft as awaiting fact-check. Before calling it ready, verify the marked claim or revise the draft so the claim is no longer needed.
 
 ## Logistics (HN / Lobsters)
 
