@@ -2,7 +2,7 @@
 name: cross-vendor-worker
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   formerly: stagiaire
 description: Use when the session needs an answer or work product from a model on ANOTHER vendor's stack - a second opinion from a different model family, a cheap fast model for bulk work, or a cross-model review. Triggers include "ask grok/composer/gemini/claude/codex what it thinks", "get a second opinion from a different model", "cross-model review", "run this by another model", "poll several models". If a Brigade roster exists, prefer `brigade run --worker`. (formerly stagiaire)
 ---
@@ -22,7 +22,7 @@ Run these with the task text substituted. Every one returns the worker's answer 
 | Cursor (composer, grok, gpt, claude families) | `cursor-agent --model <id> -p --output-format text -f "<task>"` | same with `--mode plan --trust` instead of `-f` |
 | Grok CLI (grok.com login) | `grok -m <model> -p "<task>" --always-approve` | `grok -m <model> -p "<task>" --permission-mode plan` |
 | Codex (ChatGPT login) | `codex exec --sandbox workspace-write -m <model> "<task>"` | `codex exec --sandbox read-only -m <model> "<task>"` |
-| Claude Code | `claude --model <id> --permission-mode bypassPermissions -p "<task>"` | `claude --model <id> -p "<task>"` (plain `-p` cannot edit files) |
+| Claude Code | `claude --model <id> --permission-mode bypassPermissions -p "<task>"` | `claude --model <id> -p "<task>"` (requires a read-only execution environment, see below) |
 | Antigravity (Google login) | `agy --model "<display name>" --add-dir <dir> --dangerously-skip-permissions --print "<task>"` | `agy --model "<display name>" --sandbox --print "<task>"` |
 | Ollama | `ollama run <model> "<task>"` | same (prompt-only, no tools) |
 | opencode (ChatGPT login) | `opencode run -m <provider>/<model> "<task>"` | same, instruct read-only in the prompt |
@@ -39,6 +39,7 @@ Each of these was found by a dispatch that looked successful and was not. Check 
 - **Codex project trust is separate from the Git check and sandbox.** In 0.169.0, `codex exec` keeps project configuration and MCP servers disabled in untrusted directories, including with `--sandbox workspace-write`. After reviewing and authorizing trust for that project, `codex exec --trust` or `codex review --trust` saves it. Do not add `--trust` to every dispatch. Running inside Git, or passing `--skip-git-repo-check`, does not establish project trust. See the [0.169.0 release notes](https://github.com/openai/codex/releases/tag/rust-v0.169.0).
 - **Codex headless dispatch still applies approvals.** Starting in 0.174.0, new `codex exec` sessions honor configured approvals, and resumed or forked sessions inherit the saved policy and reviewer. Check the effective policy before dispatching. If a request needs interactive approval, `exec` declines it. Report the blocked operation and preserve the existing policy. See the [0.174.0 release notes](https://github.com/openai/codex/releases/tag/rust-v0.174.0).
 - **Plain `claude -p` uses the configured tool permissions.** Headless permission prompts can block writes, but existing permissions may allow them. In 2.1.321, mods calling tools through `$.tool.call` or `$.mcp.call` do not prompt, including in `-p` runs. Deny rules and organization policy still apply. Inspect those rules and the available tools before read-only work. Use an isolated working copy for authorized writes. See [the upstream changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21321).
+- **Claude Code headless sessions can stop at permission or account checks.** From 2.1.340, `acceptEdits` asks before each `mv`. In the 2.1.341 rollout, print mode can stop when resuming a session owned by another account or API key. Report the blocking check and preserve the configured permission and account policy. See the [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21341).
 - **agy print mode has its own 5-minute clock.** `--print-timeout 12m` for thinking-heavy tasks, or the run dies before the model finishes. Model pins are the full display string from `agy models`, parentheses included (e.g. `agy --model "<Model Name> (<Tier>)"`).
 - **pi's system prompt does not name the model, and bad tier suffixes pass through.** Identity self-reports can hallucinate. Verify at the request layer, not by asking. An invalid `:tier` suffix becomes a literal model id the backend rejects, while valid tiers (`off` through `max`) are parsed and applied.
 - **opencode can edit the wrong project, on both versions.** Workers non-deterministically apply edits to a previously registered project instead of their own directory (anomalyco/opencode#36498). Seen on the v2 beta (3/10 runs) and on stable 1.17.18 (overwrote canonical files in a real multi-job run, though a minimal repro passes). Do not trust opencode-native isolated file-editing workers on any version. For dispatch, one-shot read tasks are fine, and empty output with exit 0 usually means the model slug is broken upstream, not that the model had nothing to say.
