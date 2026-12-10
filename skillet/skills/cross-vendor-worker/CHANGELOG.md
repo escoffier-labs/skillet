@@ -6,6 +6,8 @@
 
 ## Unreleased
 
+- Require read-only containment for Claude Code print-mode workers and describe the headless checks introduced in 2.1.340 and 2.1.341.
+
 - Explain how Codex 0.174.0 applies approval policies to headless dispatch.
 
 - Clarify that Claude Code print mode follows the configured tool permissions, including mod calls in 2.1.321.
