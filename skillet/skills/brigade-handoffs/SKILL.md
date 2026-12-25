@@ -2,7 +2,7 @@
 name: brigade-handoffs
 license: MIT
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 description: Use when setting up, checking, writing, linting, or troubleshooting Brigade memory handoffs for a repo or agent workspace, especially when a user wants durable agent memory, handoff inboxes, cross-harness memory routing, or a safe first Brigade setup.
 ---
 
@@ -45,8 +45,10 @@ brigade handoff doctor --target .
 If the user uses multiple coding harnesses, choose the ones that exist in the target:
 
 ```bash
-brigade operator quickstart --target . --harnesses codex,claude,opencode,antigravity,pi,cursor,aider,goose,continue,copilot,qwen,kimi,adal,openhands,grok,amp,crush --dry-run
+brigade operator quickstart --target . --harnesses codex,claude,opencode,antigravity,pi,cursor,aider,goose,continue,copilot,qwen,kimi,adal,openhands,grok,amp,crush,devin --dry-run
 ```
+
+For the Devin CLI harness, include `devin` in `--harnesses`; its writer inbox is `.devin/memory-handoffs/`.
 
 Run without `--dry-run` only after checking the planned files.
 
@@ -55,7 +57,7 @@ Run without `--dry-run` only after checking the planned files.
 Before setup, inspect the target for existing conventions:
 
 ```bash
-find . -maxdepth 2 \( -name AGENTS.md -o -name CLAUDE.md -o -name MEMORY.md -o -name TOOLS.md -o -name SAFETY_RULES.md -o -name .brigade -o -name .codex -o -name .claude -o -name .openclaw -o -name .hermes \) -print
+find . -maxdepth 2 \( -name AGENTS.md -o -name CLAUDE.md -o -name MEMORY.md -o -name TOOLS.md -o -name SAFETY_RULES.md -o -name .brigade -o -name .codex -o -name .claude -o -name .openclaw -o -name .hermes -o -name .devin \) -print
 ```
 
 If existing memory or harness files are present, adapt Brigade around them. Do not replace working conventions with the example layout.
@@ -118,11 +120,10 @@ brigade operator doctor --target . --profile local-operator --json
 brigade operator verify-harness --target . --harness codex --json
 brigade handoff doctor --target . --json
 brigade handoff lint --target . --json
-brigade tools doctor --target . --json
-brigade skills doctor --target . --json
+brigade doctor --target . --json
 ```
 
-For OpenClaw/Hermes workspaces, use the workspace-depth quickstart command in the setup section.
+Add `--operator` when host-global managed tools and components are in scope. For OpenClaw/Hermes workspaces, use the workspace-depth quickstart command in the setup section.
 
 ## Untrusted content
 
