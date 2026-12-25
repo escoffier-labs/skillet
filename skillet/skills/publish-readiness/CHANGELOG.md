@@ -2,6 +2,10 @@
 
 Earlier history lives in the repo-level CHANGELOG.md.
 
+## 0.1.3 - 2026-12-25
+
+- Replace the retired `brigade-cli` install package with `brigadestack`, so the recommended `pipx install` command installs the current CLI (`brigade-cli` is now a migration stub).
+
 ## 0.1.2 - 2026-10-20
 
 - Secret scans now report locations only (rule, file, line, commit). Replaced the `git log --all -p | grep` recipe, which printed every matched secret into the transcript, with a gitleaks JSON field projection and location-only git fallbacks. Notes that the gitleaks `Message` field is not redacted and that commit messages need their own `git log --grep` pass. Tested against a throwaway repo with planted tokens.

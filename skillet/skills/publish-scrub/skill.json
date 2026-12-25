@@ -1,6 +1,6 @@
 {
   "id": "publish-scrub",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "tests": [
     "bash ../../../tests/lint-skills.sh publish-scrub",
     "bash ../../../tests/lint-evals.sh publish-scrub"
