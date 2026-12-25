@@ -2,7 +2,7 @@
 name: publish-readiness
 license: MIT
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
 description: Use before making a private repository public, before the first push of a new public repo, or when the user asks "is this safe to publish", "check for leaks", or wants a pre-publication scan. Also use after discovering identifying content already leaked into a public repo's history.
 ---
 
@@ -21,7 +21,7 @@ Search tracked files for:
 - Internal hostnames, machine names, LAN service URLs, personal email addresses that are not the public git identity
 - Agent session dirs accidentally tracked: `.claude/`, `.codex/`, memory handoffs, transcripts
 
-A policy-driven scanner beats ad hoc grep. Install `brigade-cli` with `pipx install brigade-cli`. The pre-push hook calls `brigade guard git`. Scan only tracked files (`git ls-files`), not `node_modules/`.
+A policy-driven scanner beats ad hoc grep. Install `brigadestack` with `pipx install brigadestack`. The pre-push hook calls `brigade guard git`. Scan only tracked files (`git ls-files`), not `node_modules/`.
 
 ### 2. History scan
 The tree being clean means nothing if a secret was committed and later deleted. Print where, never what: `git log --all -p | grep` echoes every matched secret into the transcript.

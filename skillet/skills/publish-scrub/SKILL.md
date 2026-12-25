@@ -3,7 +3,7 @@ name: publish-scrub
 license: MIT
 description: Use before any prose artifact goes public - a blog post, social post, README section, PR or issue body, commit message, release notes - to scrub identity and infrastructure leaks and apply writing conventions. Also use when the user asks to "scrub this", "is this safe to post", or "clean this up before it goes out". For repo and git-history leak scans use publish-readiness instead. (formerly plate)
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   formerly: plate
 ---
 
@@ -41,7 +41,7 @@ The draft is usually pasted text, not a file. Write it to a temp file (or scan i
 grep -nE '(\b10\.|172\.(1[6-9]|2[0-9]|3[01])\.|192\.168\.)|localhost:[0-9]+|/home/[a-z]|/Users/[A-Za-z]|—|Co-Authored-By|Generated with' artifact.md
 ```
 
-The regex only catches the mechanical hits. The two highest-stakes leak types do **not** match it: internal hostnames (you must add the project's and author's machine names, or eyeball section 1) and authorship-disclosure lines (eyeball section 2). An agent that treats the grep as the check will miss both. Read the prose by eye for those. A policy-driven scanner beats ad hoc grep for repeat use. Install `brigade-cli` with `pipx install brigade-cli`. The pre-push hook calls `brigade guard git`.
+The regex only catches the mechanical hits. The two highest-stakes leak types do **not** match it: internal hostnames (you must add the project's and author's machine names, or eyeball section 1) and authorship-disclosure lines (eyeball section 2). An agent that treats the grep as the check will miss both. Read the prose by eye for those. A policy-driven scanner beats ad hoc grep for repeat use. Install `brigadestack` with `pipx install brigadestack`. The pre-push hook calls `brigade guard git`.
 
 ## Preview, then apply
 
