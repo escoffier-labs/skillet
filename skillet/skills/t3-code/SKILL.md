@@ -38,7 +38,7 @@ Qualify behavior against the installed T3 build before relying on omitted fields
 
 - On stable `v0.1.18` and newer, agent callers receive compact `t3_project_list` and `t3_thread_list` rows and compact `t3_thread_read` pages. Missing fields are not proof that saved settings are unset; call `t3_project_read` or read the specific thread before deciding. `t3_pending_request` `list` returns pending user questions only.
 - On stable `v0.1.18` and newer, `pull_request_read` returns only actionable `checkRuns` by default. Follow `passedAndSkippedRunsCursor` for all runs, `fullTextCursor` for shortened bot status comments, and `patchFile`/`files` when a large diff (over 16,000 characters) is offloaded. `tool_search` can return `notice` when results are capped.
-- On nightly `v0.1.19-nightly.20261226.6820` (not stable `v0.1.18`), thread detail adds optional `lastErrorClass` and `usageLimitResetAt`, and `pull_request_create` and `unlink_pull_request` return optional `next` hints.
+- On nightly `v0.1.19-nightly.20261226.6820`, thread detail adds optional `lastErrorClass` and `usageLimitResetAt`, `unlink_pull_request` gains an optional `next` hint, and `pull_request_create`'s guidance tells agents to check out `head` in a worktree first and links the PR automatically. Optional `next` hints on `pull_request_create` and `pull_request_merge` already exist on stable `v0.1.18`.
 
 ## Inspect before changing
 

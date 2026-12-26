@@ -213,7 +213,7 @@ On nightly `v0.1.19-nightly.20261226.6820` (not stable `v0.1.18`):
 
 - `pull_request_create` instructs agents to check out `head` in a worktree first and links the created PR automatically.
 - To keep a thread open after merges, call `unlink_pull_request` and then `t3_thread_organize unsettle` before merging.
-- Follow optional `next` guidance returned by `pull_request_create`, `unlink_pull_request`, and `pull_request_merge`.
+- Follow optional `next` guidance from `pull_request_create` and `unlink_pull_request` (nightly) and from `pull_request_merge` (present on stable `v0.1.18` too).
 
 ## 8. Verify the matrix
 

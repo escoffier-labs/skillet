@@ -3,7 +3,7 @@
 ## 0.1.4 - 2026-12-26
 
 - Document stable `v0.1.18` MCP behavior: compact agent list/read responses, actionable-only default `checkRuns` and offload/cursor fields, `tool_search` cap notices, always-on MCP gateway, on-demand command servers with `eager: true`, `projectId`-scoped server configuration, `environmentName`, archived thread filtering, turn-end `t3_thread_organize`, Copilot MCP config discovery, tray keep-running, direct LAN/Tailscale T3 Connect routing, and `t3 thread` CLI additions.
-- Document nightly `v0.1.19-nightly.20261226.6820` behavior separately: `lastErrorClass`/`usageLimitResetAt` on thread detail, `pull_request_create`/`unlink_pull_request` `next` hints, and `t3 thread start --local`.
+- Document nightly `v0.1.19-nightly.20261226.6820` behavior separately: `lastErrorClass`/`usageLimitResetAt` on thread detail, the `unlink_pull_request` `next` hint, updated `pull_request_create` guidance, and `t3 thread start --local`.
 
 ## 2026-11-12
 
