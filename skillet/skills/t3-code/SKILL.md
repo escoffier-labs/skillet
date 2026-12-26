@@ -2,7 +2,7 @@
 name: t3-code
 license: MIT
 metadata:
-  version: "0.1.3"
+  version: "0.1.4"
 description: Use when configuring or troubleshooting T3 Code projects, multi-machine environments, desktop or headless servers, project names or icons, updates, launchers, or private remote access. Trigger on stale project entries, wrong workspace identity, missing favicons, update banners, saved backend setup, server reachability, Tailscale exposure, SSH tunnel fallback, or T3 service setup.
 ---
 
@@ -31,6 +31,14 @@ t3 serve --help
 ```
 
 Nightly flags and storage details can change. Prefer the installed CLI help over copied commands.
+
+## Recent MCP behavior
+
+Qualify behavior against the installed T3 build before relying on omitted fields or hints:
+
+- On stable `v0.1.18` and newer, agent callers receive compact `t3_project_list` and `t3_thread_list` rows and compact `t3_thread_read` pages. Missing fields are not proof that saved settings are unset; call `t3_project_read` or read the specific thread before deciding. `t3_pending_request` `list` returns pending user questions only.
+- On stable `v0.1.18` and newer, `pull_request_read` returns only actionable `checkRuns` by default. Follow `passedAndSkippedRunsCursor` for all runs, `fullTextCursor` for shortened bot status comments, and `patchFile`/`files` when a large diff (over 16,000 characters) is offloaded. `tool_search` can return `notice` when results are capped.
+- On nightly `v0.1.19-nightly.20261226.6820` (not stable `v0.1.18`), thread detail adds optional `lastErrorClass` and `usageLimitResetAt`, and `pull_request_create` and `unlink_pull_request` return optional `next` hints.
 
 ## Inspect before changing
 

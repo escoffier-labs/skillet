@@ -198,6 +198,23 @@ t3 project add --base-dir "$HOME/.t3" --title "Example (Server A)" /path/to/repo
 
 The workspace root must be valid on that host. A controller-side path does not identify a remote workspace.
 
+## Linked-environment and remote MCP guidance
+
+On stable `v0.1.18` and newer:
+
+- The MCP gateway is always on when a thread exists. Command servers start on demand by default using project-wide cached tool lists. Set `eager: true` (via `t3_mcp_server_update` or **Settings -> Tools -> Start with every session**) only for servers that must start immediately, such as file watchers or port holders. Servers that return tool lists in multiple pages start with every session automatically.
+- Read and edit project-scoped MCP servers by passing `projectId` to `t3_mcp_servers_read` and `t3_mcp_server_update`.
+- Set or clear the environment display label with `environmentName` in `t3_environment_preferences_update` (an empty value clears the override).
+- List archived threads with `t3_thread_list({ archived: true })`; archived rows include `archivedAt`.
+- `t3_thread_organize` applies self-settle or self-archive at turn end and returns `settlesWhenTurnEnds` or `archivesWhenTurnEnds`. A failed turn or queued message cancels that pending action.
+- Host CLI helpers for scripts and automation include `t3 thread send --fresh` (starts a fresh provider session in the same thread and errors while a question is pending), `t3 thread settle`, `t3 thread unsettle`, and `t3 thread show --json` message provenance (`createdBy`, `creationSource`, `senderThreadId`).
+
+On nightly `v0.1.19-nightly.20261226.6820` (not stable `v0.1.18`):
+
+- `pull_request_create` instructs agents to check out `head` in a worktree first and links the created PR automatically.
+- To keep a thread open after merges, call `unlink_pull_request` and then `t3_thread_organize unsettle` before merging.
+- Follow optional `next` guidance returned by `pull_request_create`, `unlink_pull_request`, and `pull_request_merge`.
+
 ## 8. Verify the matrix
 
 Check every row, not only the first remote:

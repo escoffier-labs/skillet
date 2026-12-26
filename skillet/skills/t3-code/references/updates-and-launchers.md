@@ -127,6 +127,16 @@ These changes do not authorize an update or a restart during active work.
 
 See [the nightly release](https://github.com/pingdotgg/t3code/releases/tag/v0.1.10-nightly.20261112.4580).
 
+## Stable v0.1.18 and recent runtime behavior
+
+Account for these runtime changes when troubleshooting providers, MCP startup, or connectivity:
+
+- **GitHub Copilot provider (stable `v0.1.18`):** GitHub Copilot is a built-in provider and discovers MCP config from `~/.copilot/mcp-config.json` (or `COPILOT_HOME`).
+- **Always-on MCP gateway and on-demand command servers (stable `v0.1.18`):** The MCP gateway is always on when a thread exists. Command servers start on demand by default: the first session starts the server and saves its tool list for later sessions in the same project (including other worktrees). After 15 minutes (or longer if requested), the next session refreshes the list in the background; empty lists or lists older than four hours restart the server to refresh. A server stops soon after disconnect, or after about ten minutes if T3 cannot detect disconnect. Changing or disabling a server stops it in open sessions. Multi-page servers and servers set to `eager: true` (**Start with every session**) start with every session. OpenCode 2 configured by URL starts command servers itself with every session, Codex does so when an administrator manages its settings, and Claude does so under admin-managed MCP, allow/deny rules, project `env`, or custom server/settings launch flags.
+- **Keep running in tray (stable `v0.1.18`):** On Windows and Linux, **Settings -> Labs -> Keep running in tray** keeps the desktop server running after the last window closes until Quit is chosen from the tray icon. On Linux, this requires a desktop environment with a system tray.
+- **Direct LAN/Tailscale routing with T3 Connect (stable `v0.1.18`):** Signed-in desktop and mobile apps connect directly over LAN or Tailscale when reachable and fall back to T3 Connect otherwise. Linux VMs auto-open Tailscale only; run `t3 up --lan` (or `t3 up --no-lan`) to pair over a trusted LAN without T3 Connect, or set `T3CODE_HOST=127.0.0.1` in `service.env` to force all traffic through T3 Connect.
+- **Nightly `t3 thread start --local` (`v0.1.19-nightly.20261226.6820` only):** Starts a thread in the project folder even when the project default is a new worktree. Do not assume this flag exists on stable `v0.1.18`.
+
 ## Durable local layout
 
 Keep local integration outside release artifacts:
