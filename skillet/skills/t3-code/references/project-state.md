@@ -11,9 +11,12 @@ Stop and back up the state database before any direct write. Read-only inspectio
 ## Inspect registered projects
 
 Prefer `t3_project_list` and `t3_project_read` when attached tools are available.
+On stable `v0.1.18` and newer, agent callers receive compact `t3_project_list` rows that may omit optional identity, settings, and timestamp fields (external and CLI callers keep full rows). Call `t3_project_read` before concluding a saved field is absent.
 T3 0.1.6 adds project pinning and archival. An archived project can be absent
 from project pickers while its threads and files remain intact. Check archival
 before registering a replacement for a missing sidebar entry.
+
+On stable `v0.1.18` and newer, use `t3_thread_list({ archived: true })` to inspect archived threads (rows include `archivedAt`), `t3_environment_preferences_update` with `environmentName` to set or clear the environment display label (empty clears the override), and `projectId` on `t3_mcp_servers_read` / `t3_mcp_server_update` to list or edit project-scoped MCP servers.
 
 When the selected server advertises `pinned` and `archived` in
 `t3_project_update`, use those fields for the requested organization change.
